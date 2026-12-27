@@ -19,16 +19,23 @@ jobs:
           archive=$(basename "$checksum" .sha256)
           (cd site/downloads && sha256sum --check "$(basename "$checksum")")
           cp "site/downloads/$archive" release-assets/
+          tester="Fennick_FoxTrials-${archive#Fennick-Suite-}"
+          (cd site/downloads && sha256sum --check "$tester.sha256")
+          cp "site/downloads/$tester" release-assets/
           cd release-assets
           python - "$archive" <<'PY'
           import sys, zipfile
           from pathlib import Path
           archive = Path(sys.argv[1])
           version = archive.stem.removeprefix("Fennick-Suite-")
+          with zipfile.ZipFile(f"Fennick_FoxTrials-{version}.zip") as tester:
+              assert tester.testzip() is None
+              assert "Fennick_FoxTrials/Fennick_FoxTrials.toc" in tester.namelist()
+              assert all(n.startswith("Fennick_FoxTrials/") for n in tester.namelist())
           with zipfile.ZipFile(archive) as suite:
               assert suite.testzip() is None
               modules = {name.split("/")[0] for name in suite.namelist()}
-              expected = {"BeastCore", "Guidepost", "Rest", "Reputation", "MerchantsFavor", "Trailmarks", "Cartographer"}
+              expected = {"BeastCore", "Guidepost", "Rest", "Reputation", "Trailmarks", "Cartographer"}
               assert modules == {"Fennick_" + module for module in expected}
               for module in sorted(modules):
                   with zipfile.ZipFile(f"{module}-{version}.zip", "w") as addon:
@@ -44,7 +51,7 @@ jobs:
         run: |
           tag="suite-$VERSION"
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --draft --prerelease --target "$GITHUB_SHA" --title "Fennick Suite $VERSION" --notes "WoW Forever interface 16001. Install the suite ZIP or Beast Core plus selected module ZIPs. Extract into _forever_/Interface/AddOns/. In-game testing and full route-data certification are pending. Market Advisor is separate."
+            gh release create "$tag" --draft --prerelease --target "$GITHUB_SHA" --title "Fennick Suite $VERSION" --notes "WoW Forever interface 16001. Install the suite ZIP or Beast Core plus selected module ZIPs. Extract into _forever_/Interface/AddOns/. Spirit Ledger (Fennick_Reputation) includes Merchant’s Favor. Disable the old standalone addon and keep saved variables. Open /fennick for setup or /fennick crates for payouts. Fox Trials is optional for testers. In-game testing and full route-data certification are pending. Market Advisor is separate."
           fi
           if [ "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true ]; then
             gh release upload "$tag" release-assets/* --clobber

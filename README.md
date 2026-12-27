@@ -5,7 +5,7 @@ module you can add or leave out. They are not for sale. License: PolyForm Noncom
 add-on folder).
 
 - Website: https://fennickaddons.dev
-- [Download the seven-module suite, 2026.11 RC8](https://fennickaddons.dev/downloads/Fennick-Suite-2026.11-rc8.zip) · [Checksum](https://fennickaddons.dev/downloads/Fennick-Suite-2026.11-rc8.zip.sha256)
+- [Download the six-module suite, 2026.12 RC1](https://fennickaddons.dev/downloads/Fennick-Suite-2026.12-rc1.zip) · [Checksum](https://fennickaddons.dev/downloads/Fennick-Suite-2026.12-rc1.zip.sha256)
 - Releases: https://github.com/Dagodeiwos/fennick-releases/releases
 - Bug reports and questions: https://github.com/Dagodeiwos/fennick-releases/issues
 - Version history: `CHANGELOG.md`, and one `CHANGELOG.md` per add-on
@@ -17,8 +17,7 @@ add-on folder).
 | `Fennick_BeastCore` | Focus window, waypoint arrow, look, setup, settings, monster tooltip | Nothing |
 | `Fennick_Guidepost` | Normal and Hardcore leveling routes, quest hubs and quest location lookup | Beast Core |
 | `Fennick_Rest` | Rested XP and where to log out | Beast Core |
-| `Fennick_Reputation` | Reputation turn-ins you can do with what is in your bags | Beast Core |
-| `Fennick_MerchantsFavor` | Merchant's Favor crates, labels and writs | Beast Core |
+| `Fennick_Reputation` | Spirit Ledger includes reputation turn-ins, crates, labels and writs | Beast Core 1.9.0+ |
 | `Fennick_Trailmarks` | Records where you find nodes, chests and quest targets | Beast Core |
 | `Fennick_Cartographer` | World map and minimap with routes, trips and pins | Beast Core |
 | `Fennick_FoxTrials` | In-game checklist for playtesters (separate download) | Beast Core |
@@ -26,6 +25,8 @@ add-on folder).
 Each folder has its own `README.md` with what the add-on does, how to use it, and a short section for developers.
 
 ## Install
+Disable the old standalone Merchant’s Favor addon when upgrading. Keep saved variables. Open `/fennick` for setup and `/fennick crates` to compare payouts. Fox Trials is optional and separate.
+
 Download the install-all bundle (or single add-ons) from the releases page and unzip the folders into
 `World of Warcraft/_forever_/Interface/AddOns/`. Install Beast Core plus only the modules you want. A module that needs a
 newer Beast Core says so in one chat line and stays off.

@@ -3,6 +3,13 @@
 Suite-wide changes, newest first. Dates are month and year only. Each add-on folder has its own `CHANGELOG.md` with the
 full detail for that add-on.
 
+## December 2026 — suite 2026.12 RC1
+
+- Beast Core 1.9.8 and Guidepost 4.8.78 preserve hidden windows when focus changes or combat ends. Open `/fennick` to review installed modules.
+- Spirit Ledger 2.0.8 brings reputation, writs, labels and crate payouts together. Disable the separate Merchant’s Favor addon and keep saved variables.
+- Cartographer 1.2.23 reduces minimap work in dense areas. Trailmarks 1.1.16 and Rest 1.2.6 complete the six-addon bundle.
+- Fox Trials 1.6.6 remains a separate tester download. In-game and full route checks remain open.
+
 ## November 2026 — suite 2026.11 RC8
 
 - Guidepost restores the Westfall investigation, Arugal’s Folly, the Algaz pass, the Menethil and Ashenvale handoffs, and Shimmering Flats prerequisites. Unending Torment starts from the Baron’s item and follows each Undercity objective in order.
